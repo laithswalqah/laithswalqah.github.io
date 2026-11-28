@@ -80,15 +80,6 @@ button { font-family: inherit; }
 .l3 .role { background: var(--white); color: var(--ink); font: 500 .88rem/1.35 var(--font-body); padding: 8px 14px; }
 .l3 .role b { color: var(--red); font-weight: 700; }
 
-/* ticker */
-.ticker { display: flex; background: var(--white); color: var(--ink); overflow: hidden; }
-.ticker b { background: var(--red); color: var(--white); font: 700 .78rem/1 var(--font-display); padding: 10px 12px; white-space: nowrap; position: relative; z-index: 1; }
-.ticker .track-wrap { overflow: hidden; flex: 1; min-width: 0; direction: ltr; }
-.ticker .track { display: inline-flex; white-space: nowrap; font: 600 .78rem/1 var(--font-display); padding: 10px 0; }
-.ticker .track span { padding-inline: 18px; }
-.ticker .track span::after { content: "•"; color: var(--red); margin-inline-start: 36px; }
-@media (prefers-reduced-motion: no-preference) { .ticker .track { animation: roll 26s linear infinite; } }
-@keyframes roll { to { transform: translateX(-50%); } }
 
 /* ---------- body ---------- */
 .content { padding: 20px max(16px, env(safe-area-inset-right, 0px)) 28px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 26px; }
@@ -181,11 +172,6 @@ footer span { color: var(--red-glow); padding-inline: 6px; }
       <div class="role" data-th="role">مراسل وصحفي · <b>قناة المملكة</b> – الأردن</div>
     </div>
   </header>
-
-  <div class="ticker" aria-hidden="true">
-    <b data-t="follow">تابعني</b>
-    <div class="track-wrap"><div class="track" id="track"></div></div>
-  </div>
 
   <main class="content">
     <section>
@@ -313,11 +299,6 @@ function renderLinks() {
     </a>`).join("");
 }
 
-function renderTicker() {
-  const items = T[lang].ticker.map(t => `<span>${t}</span>`).join("");
-  $("track").innerHTML = items + items;
-}
-
 function vcard() {
   const lines = ["BEGIN:VCARD", "VERSION:3.0", "N:Swalqah;Laith;Adnan;Eng.;", "FN:Eng. Laith Adnan Swalqah",
     "ORG:Al Mamlaka TV", "TITLE:Reporter & Journalist", "TEL;TYPE=CELL:" + PHONE_E164];
@@ -359,7 +340,7 @@ function applyLang() {
   document.querySelectorAll("[data-th]").forEach(el => { el.innerHTML = T[lang][el.dataset.th]; });
   $("lang-ar").setAttribute("aria-pressed", String(lang === "ar"));
   $("lang-en").setAttribute("aria-pressed", String(lang === "en"));
-  renderLinks(); renderTicker(); renderQR();
+  renderLinks(); renderQR();
 }
 
 let toastTimer;
