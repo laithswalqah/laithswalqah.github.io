@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laith Swalqah</title>
+<meta name="description" content="Laith Adnan Swalqah – Reporter & Journalist, Al Mamlaka TV.">
+<meta property="og:title" content="Laith Adnan Swalqah | ليث عدنان السوالقه">
+<meta property="og:description" content="Reporter & Journalist – Al Mamlaka TV · مراسل وصحفي – قناة المملكة">
+<meta property="og:image" content="https://laithswalqah.github.io/card/front.jpg">
+<meta name="theme-color" content="#141517">
+<style>
+/* Just the card: centred on a carbon ground. Tap to flip, drag/swipe to spin, hover to tilt. Nothing else on the page. */
+:root { --coal: #141517; color-scheme: dark; background: var(--coal); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.3) 0 1px, transparent 1px 5px),
+    radial-gradient(90% 70% at 50% 45%, #2A2C31 0%, var(--coal) 70%);
+  display: grid; place-items: center;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  -webkit-tap-highlight-color: transparent;
+}
+.stage { perspective: 1600px; width: min(92vw, 640px, calc((100vh - 48px) * 85 / 55)); }
+.card {
+  position: relative; width: 100%; aspect-ratio: 85 / 55;
+  transform-style: preserve-3d; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  outline: none;
+}
+.card.grabbing { cursor: grabbing; }
+.card:focus-visible .face { box-shadow: 0 0 0 2px #D7192A, 0 30px 60px rgba(0,0,0,.6); }
+.face {
+  position: absolute; inset: 0; border-radius: 4.5% / 7%; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06);
+}
+.face img { width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.face.back { transform: rotateY(180deg); }
+/* moving sheen that follows the card's angle */
+.glare {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%);
+  background-size: 250% 100%; background-position: var(--gx, 50%) 0;
+}
+.shadow {
+  width: 78%; height: 22px; margin: 34px auto 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); filter: blur(6px);
+  transform: scaleX(var(--sx, 1)); transition: transform .2s;
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="card" id="card" role="button" tabindex="0" aria-label="Laith Swalqah business card — tap to flip">
+    <div class="face front"><img src="../card/front.jpg" alt="Front of Laith Swalqah's business card" draggable="false"><div class="glare"></div></div>
+    <div class="face back"><img src="../card/back.jpg" alt="Back of the card: phone, emails and social accounts" draggable="false"><div class="glare"></div></div>
+  </div>
+  <div class="shadow" id="shadow"></div>
+</div>
+
+<script>
+const card = document.getElementById("card"), shadow = document.getElementById("shadow");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let rotY = 0, rotX = 0, dragging = false, moved = false, startX = 0, startY = 0, startRot = 0, lastX = 0, lastT = 0, vel = 0;
+
+function render(animate) {
+  card.style.transition = animate && !reduce ? "transform .75s cubic-bezier(.2,.8,.2,1)" : "none";
+  card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  const a = ((rotY % 360) + 360) % 360;
+  card.style.setProperty("--gx", `${(a / 360) * 200 - 50}%`);
+  shadow.style.setProperty("--sx", Math.max(0.35, Math.abs(Math.cos(rotY * Math.PI / 180))).toFixed(2));
+}
+const snap = (deg) => Math.round(deg / 180) * 180;
+function flip(dir = 1) { rotY = snap(rotY) + 180 * dir; rotX = 0; render(true); }
+
+card.addEventListener("pointerdown", (e) => {
+  dragging = true; moved = false; startX = lastX = e.clientX; startY = e.clientY; startRot = rotY; lastT = performance.now(); vel = 0;
+  card.setPointerCapture(e.pointerId); card.classList.add("grabbing");
+});
+card.addEventListener("pointermove", (e) => {
+  if (dragging) {
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
+    rotY = startRot + dx * 0.55;
+    rotX = Math.max(-14, Math.min(14, -dy * 0.12));
+    const now = performance.now(); vel = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+    render(false);
+  } else if (e.pointerType === "mouse" && !reduce) {
+    // gentle hover tilt around the current face
+    const r = card.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    rotX = -py * 10;
+    card.style.transition = "transform .15s ease-out";
+    card.style.transform = `rotateX(${rotX}deg) rotateY(${snap(rotY) + px * 14}deg)`;
+  }
+});
+function release() {
+  if (!dragging) return;
+  dragging = false; card.classList.remove("grabbing");
+  if (!moved) { flip(1); return; }
+  // a flick adds at most one extra turn, so a fast swipe never sends the card spinning wildly
+  rotY = snap(rotY + Math.max(-360, Math.min(360, vel * 160))); rotX = 0; render(true);
+}
+card.addEventListener("pointerup", release);
+card.addEventListener("pointercancel", release);
+card.addEventListener("pointerleave", (e) => { if (!dragging && e.pointerType === "mouse") { rotX = 0; render(true); } });
+card.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(1); }
+  if (e.key === "ArrowRight") flip(1);
+  if (e.key === "ArrowLeft") flip(-1);
+});
+
+render(false);
+// a small "peek" on load so people see the card moves
+if (!reduce) setTimeout(() => { rotY = 24; render(true); setTimeout(() => { rotY = 0; render(true); }, 650); }, 700);
+</script>
+</body>
+</html>
