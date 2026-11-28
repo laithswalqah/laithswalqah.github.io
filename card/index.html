@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ليث السوالقه | بطاقتي</title>
+<meta name="description" content="بطاقة ليث عدنان السوالقه – مراسل وصحفي في قناة المملكة. Laith Adnan Swalqah – Reporter & Journalist, Al Mamlaka TV.">
+<meta property="og:title" content="ليث عدنان السوالقه | Laith Adnan Swalqah">
+<meta property="og:description" content="مراسل وصحفي – قناة المملكة · Reporter & Journalist – Al Mamlaka TV">
+<meta property="og:image" content="https://laithswalqah.github.io/card/front.jpg">
+<meta name="theme-color" content="#141517">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap">
+<style>
+/* Layout: one centered column — language switch, the flippable card, then a list of contact rows.
+   Every row has its main action plus copy / share buttons; the email row folds open. Carbon/red, single dark theme. */
+:root {
+  --coal: #141517;
+  --panel: #1E2023;
+  --line: #2C2F34;
+  --text: #F4F5F7;
+  --muted: #9AA0A8;
+  --red: #D7192A;
+  --red-deep: #A50F1D;
+  --font: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--coal);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh; color: var(--text); font-family: var(--font);
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.3) 0 1px, transparent 1px 5px),
+    radial-gradient(120% 80% at 50% 0%, #26282C 0%, var(--coal) 65%);
+  padding: 28px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px));
+}
+[hidden] { display: none !important; }
+button { font-family: inherit; }
+.wrap { max-width: 520px; margin: 0 auto; display: grid; gap: 20px; }
+
+/* language */
+.topbar { display: flex; justify-content: flex-end; }
+.lang { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang button { font: 600 .78rem/1 var(--font); color: var(--muted); background: none; border: 0; padding: 8px 13px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--red); color: var(--text); }
+
+/* card flip */
+.scene { perspective: 1400px; }
+.card {
+  position: relative; display: block; width: 100%; aspect-ratio: 85 / 55; cursor: pointer; border: 0; padding: 0; background: none;
+  transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.75,.2,1);
+}
+.card.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; border-radius: 4.5% / 7%; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 24px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.06);
+}
+.face img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.face.back { transform: rotateY(180deg); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+.hint { margin: 0; text-align: center; color: var(--muted); font-size: .86rem; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.hint svg { width: 16px; height: 16px; color: var(--red); }
+
+/* rows */
+.list { display: grid; gap: 10px; }
+.row {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 6px;
+}
+.main {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px 8px;
+  color: var(--text); text-decoration: none; border-radius: 9px; background: none; border: 0; cursor: pointer; text-align: start;
+}
+.main:hover { background: rgba(255,255,255,.04); }
+.ico { width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center; background: rgba(215,25,42,.14); color: var(--red); }
+.ico svg { width: 19px; height: 19px; }
+.txt { min-width: 0; display: grid; gap: 2px; }
+.txt b { font: 600 .95rem/1.2 var(--font); }
+.txt small { color: var(--muted); font-size: .78rem; direction: ltr; text-align: start; unicode-bidi: plaintext; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool {
+  width: 40px; height: 40px; flex: none; border-radius: 10px; display: grid; place-items: center; cursor: pointer;
+  background: var(--coal); border: 1px solid var(--line); color: var(--muted);
+}
+.tool:hover { color: var(--text); border-color: var(--red); }
+.tool svg { width: 18px; height: 18px; }
+.tool.done { color: #3FCF8E; border-color: #3FCF8E; }
+.main:focus-visible, .tool:focus-visible, .lang button:focus-visible, .card:focus-visible, summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* primary row */
+.row.primary { background: var(--red); border-color: var(--red); }
+.row.primary .main { justify-content: center; font: 600 1rem/1.2 var(--font); }
+.row.primary .main:hover { background: rgba(0,0,0,.12); }
+.row.primary .main svg { width: 20px; height: 20px; }
+.row.primary .tool { background: rgba(0,0,0,.18); border-color: rgba(255,255,255,.25); color: var(--text); }
+.row.primary .tool:hover { background: rgba(0,0,0,.3); }
+
+/* folding email row */
+details.mails { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; }
+details.mails summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px; cursor: pointer; border-radius: 13px; }
+details.mails summary::-webkit-details-marker { display: none; }
+details.mails summary:hover { background: rgba(255,255,255,.03); }
+.chev { display: inline-grid; margin-inline-start: auto; width: 18px; height: 18px; color: var(--muted); transition: transform .2s; }
+details[open] .chev { transform: rotate(180deg); }
+.mail-list { display: grid; gap: 8px; padding: 0 8px 8px; }
+.mail-list .row { background: var(--coal); }
+.mail-list .main { padding: 6px 8px; }
+.tag { color: var(--red); font: 600 .74rem/1 var(--font); }
+
+.more { text-align: center; font-size: .86rem; margin: 4px 0 0; }
+.more a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+.more a:hover { color: var(--text); border-color: var(--red); }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 20;
+  background: var(--text); color: var(--coal); font: 600 .88rem/1 var(--font); padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="topbar">
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-ar" type="button" aria-pressed="true">عربي</button>
+      <button id="lang-en" type="button" aria-pressed="false">English</button>
+    </div>
+  </div>
+
+  <div class="scene">
+    <button class="card" id="card" type="button" aria-label="اقلب البطاقة">
+      <span class="face front"><img src="front.jpg" alt="" width="1600" height="1035"></span>
+      <span class="face back"><img src="back.jpg" alt="" width="1600" height="1035"></span>
+    </button>
+  </div>
+  <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><span id="hint-text">اضغط على البطاقة لقلبها</span></p>
+
+  <div class="list" id="list"></div>
+
+  <p class="more"><a href="../" data-t="more">كل حساباتي وصفحتي الكاملة ←</a></p>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const PAGE = "https://laithswalqah.github.io/card/";
+const I = {
+  save: '<path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/>',
+  phone: '<path d="M5 3.5h3.6l1.9 4.8-2.4 1.5a11 11 0 0 0 6.1 6.1l1.5-2.4 4.8 1.9V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',
+  wa: '<path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8.2 19.6z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/>',
+  fb: '<path d="M15.5 4H14a3.5 3.5 0 0 0-3.5 3.5V21"/><path d="M7.5 11.5h7"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>'
+};
+const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+
+const T = {
+  ar: {
+    title: "ليث السوالقه | بطاقتي", flip: "اقلب البطاقة", hint: "اضغط على البطاقة لقلبها", hintBack: "اضغط مرة ثانية لترجع للوجه الأمامي",
+    save: "حفظ جهة الاتصال", call: "اتصال", wa: "واتساب", emails: "الإيميل", emailsSub: "اضغط لعرض الإيميلات", personal: "شخصي", work: "العمل",
+    ig: "إنستغرام", fb: "فيسبوك", more: "كل حساباتي وصفحتي الكاملة ←",
+    copy: "نسخ", share: "مشاركة", copied: "تم النسخ ✓", copyFail: "ما قدرت أنسخ، انسخه يدوياً", noShare: "المشاركة مش متاحة هون، فنسخته لك ✓",
+    altF: "الوجه الأمامي لبطاقة ليث السوالقه", altB: "الوجه الخلفي: رقم الهاتف والإيميل وحسابات التواصل",
+    shareCard: "بطاقة ليث السوالقه – مراسل وصحفي في قناة المملكة"
+  },
+  en: {
+    title: "Laith Swalqah | Business Card", flip: "Flip the card", hint: "Tap the card to flip it", hintBack: "Tap again to see the front",
+    save: "Save contact", call: "Call", wa: "WhatsApp", emails: "Email", emailsSub: "Tap to show email addresses", personal: "Personal", work: "Work",
+    ig: "Instagram", fb: "Facebook", more: "All my accounts & full profile →",
+    copy: "Copy", share: "Share", copied: "Copied ✓", copyFail: "Couldn't copy — please copy it manually", noShare: "Sharing isn't available here, so it was copied ✓",
+    altF: "Front of Laith Swalqah's business card", altB: "Back of the card: phone, emails and social accounts",
+    shareCard: "Laith Swalqah – Reporter & Journalist, Al Mamlaka TV"
+  }
+};
+
+// Each row: where the main tap goes, what "copy" puts on the clipboard, and what "share" sends.
+const ROWS = [
+  { id: "save", icon: "save", href: "contact.vcf", download: "Laith-Swalqah.vcf", primary: true, copy: PAGE, share: { url: PAGE, textKey: "shareCard" } },
+  { id: "call", icon: "phone", href: "tel:+962797732342", sub: "+962 79 773 2342", copy: "+962797732342", share: { text: "+962 79 773 2342" } },
+  { id: "wa", icon: "wa", href: "https://wa.me/962797732342", ext: true, sub: "wa.me/962797732342", copy: "https://wa.me/962797732342", share: { url: "https://wa.me/962797732342" } },
+  { id: "emails", mails: [
+      { tag: "personal", addr: "swalqahlaith@gmail.com" },
+      { tag: "work", addr: "lsawalqa@almamlakatv.com" }
+  ] },
+  { id: "ig", icon: "ig", href: "https://www.instagram.com/laithswalqah/", ext: true, sub: "@laithswalqah", copy: "https://www.instagram.com/laithswalqah/", share: { url: "https://www.instagram.com/laithswalqah/" } },
+  { id: "fb", icon: "fb", href: "https://www.facebook.com/Laithswalqah", ext: true, sub: "facebook.com/Laithswalqah", copy: "https://www.facebook.com/Laithswalqah", share: { url: "https://www.facebook.com/Laithswalqah" } }
+];
+
+let lang = "ar";
+const q = new URLSearchParams(location.search).get("lang");
+if (q === "en" || q === "ar") lang = q;
+else { try { const s = localStorage.getItem("card-lang"); if (s === "en" || s === "ar") lang = s; } catch (e) {} }
+let mailsOpen = false;
+
+function tools(i) {
+  const t = T[lang];
+  return `<button class="tool" type="button" data-copy="${i}" aria-label="${t.copy}" title="${t.copy}">${svg("copy")}</button>
+          <button class="tool" type="button" data-share="${i}" aria-label="${t.share}" title="${t.share}">${svg("share")}</button>`;
+}
+
+function render() {
+  const t = T[lang];
+  const out = [];
+  ROWS.forEach((r, i) => {
+    if (r.mails) {
+      const inner = r.mails.map((m, j) => `
+        <div class="row">
+          <a class="main" href="mailto:${m.addr}">
+            <span class="txt"><span class="tag">${t[m.tag]}</span><small>${m.addr}</small></span>
+          </a>
+          ${tools(i + "." + j)}
+        </div>`).join("");
+      out.push(`<details class="mails" id="mails"${mailsOpen ? " open" : ""}>
+        <summary><span class="ico">${svg("mail")}</span><span class="txt"><b>${t.emails}</b><small style="direction:inherit">${t.emailsSub}</small></span><span class="chev">${svg("chev")}</span></summary>
+        <div class="mail-list">${inner}</div>
+      </details>`);
+      return;
+    }
+    const attrs = `href="${r.href}"${r.ext ? ' target="_blank" rel="noopener"' : ""}${r.download ? ` download="${r.download}"` : ""}`;
+    const body = r.primary
+      ? `${svg(r.icon)}<span>${t[r.id]}</span>`
+      : `<span class="ico">${svg(r.icon)}</span><span class="txt"><b>${t[r.id]}</b><small>${r.sub}</small></span>`;
+    out.push(`<div class="row${r.primary ? " primary" : ""}"><a class="main" ${attrs}>${body}</a>${tools(String(i))}</div>`);
+  });
+  document.getElementById("list").innerHTML = out.join("");
+  document.getElementById("mails").addEventListener("toggle", (e) => { mailsOpen = e.target.open; });
+}
+
+// resolve "3.1" → the second email, "2" → the WhatsApp row, etc.
+function payload(key) {
+  const [a, b] = key.split(".").map(Number);
+  const r = ROWS[a];
+  if (b !== undefined) { const m = r.mails[b]; return { copy: m.addr, share: { text: m.addr } }; }
+  return r;
+}
+
+let toastTimer;
+function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 1900); }
+function flash(btn) { btn.classList.add("done"); const old = btn.innerHTML; btn.innerHTML = svg("check"); setTimeout(() => { btn.classList.remove("done"); btn.innerHTML = old; }, 1400); }
+
+async function copyText(text, btn, msg) {
+  try { await navigator.clipboard.writeText(text); flash(btn); toast(msg || T[lang].copied); }
+  catch (e) {
+    // older browsers: hidden textarea + execCommand
+    const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {}
+    ta.remove();
+    if (ok) { flash(btn); toast(msg || T[lang].copied); } else toast(T[lang].copyFail);
+  }
+}
+
+async function shareIt(p, btn) {
+  const t = T[lang];
+  const data = { title: "Laith Swalqah" };
+  if (p.share.url) data.url = p.share.url;
+  if (p.share.text) data.text = p.share.text;
+  if (p.share.textKey) data.text = t[p.share.textKey];
+  if (navigator.share) {
+    try { await navigator.share(data); } catch (e) { /* closed the share sheet */ }
+  } else {
+    copyText(p.copy, btn, t.noShare);
+  }
+}
+
+document.getElementById("list").addEventListener("click", (e) => {
+  const c = e.target.closest("[data-copy]"), s = e.target.closest("[data-share]");
+  if (c) copyText(payload(c.dataset.copy).copy, c);
+  if (s) shareIt(payload(s.dataset.share), s);
+});
+
+const card = document.getElementById("card"), hint = document.getElementById("hint-text");
+function apply() {
+  const t = T[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = t.title;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  card.setAttribute("aria-label", t.flip);
+  document.querySelector(".face.front img").alt = t.altF;
+  document.querySelector(".face.back img").alt = t.altB;
+  hint.textContent = card.classList.contains("flipped") ? t.hintBack : t.hint;
+  document.getElementById("lang-ar").setAttribute("aria-pressed", String(lang === "ar"));
+  document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "en"));
+  render();
+}
+function setLang(l) { lang = l; try { localStorage.setItem("card-lang", l); } catch (e) {} apply(); }
+document.getElementById("lang-ar").addEventListener("click", () => setLang("ar"));
+document.getElementById("lang-en").addEventListener("click", () => setLang("en"));
+card.addEventListener("click", () => { card.classList.toggle("flipped"); hint.textContent = card.classList.contains("flipped") ? T[lang].hintBack : T[lang].hint; });
+apply();
+</script>
+</body>
+</html>
