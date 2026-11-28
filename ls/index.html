@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,112 +9,278 @@
 <meta property="og:description" content="Reporter & Journalist – Al Mamlaka TV · مراسل وصحفي – قناة المملكة">
 <meta property="og:image" content="https://laithswalqah.github.io/card/front.jpg">
 <meta name="theme-color" content="#141517">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600&display=swap">
 <style>
-/* Just the card: centred on a carbon ground. Tap to flip, drag/swipe to spin, hover to tilt. Nothing else on the page. */
-:root { --coal: #141517; color-scheme: dark; background: var(--coal); }
+/* The card alone on a carbon ground (tap to flip, drag to spin, hover to tilt),
+   with one "My info" tab under it that unfolds the contact rows (save, call, copy, share). */
+:root {
+  --coal: #141517; --panel: #1E2023; --line: #2C2F34; --text: #F4F5F7; --muted: #9AA0A8; --red: #D7192A; --red-deep: #A50F1D;
+  --font: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  color-scheme: dark; background: var(--coal);
+}
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; overflow: hidden; }
+html, body { margin: 0; }
+[hidden] { display: none !important; }
+button { font-family: inherit; }
 body {
+  min-height: 100vh; color: var(--text); font-family: var(--font);
   background:
     repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px),
     repeating-linear-gradient(-45deg, rgba(0,0,0,.3) 0 1px, transparent 1px 5px),
-    radial-gradient(90% 70% at 50% 45%, #2A2C31 0%, var(--coal) 70%);
-  display: grid; place-items: center;
-  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+    radial-gradient(90% 70% at 50% 35%, #2A2C31 0%, var(--coal) 70%);
+  background-attachment: fixed;
   -webkit-tap-highlight-color: transparent;
 }
-.stage { perspective: 1600px; width: min(92vw, 640px, calc((100vh - 48px) * 85 / 55)); }
-.card {
-  position: relative; width: 100%; aspect-ratio: 85 / 55;
-  transform-style: preserve-3d; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
-  outline: none;
+.page {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: calc(28px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
 }
+body.open .page { justify-content: flex-start; }
+
+/* card */
+.stage { perspective: 1600px; width: min(92vw, 600px, calc((100vh - 140px) * 85 / 55)); }
+.card { position: relative; width: 100%; aspect-ratio: 85 / 55; transform-style: preserve-3d; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: none; }
 .card.grabbing { cursor: grabbing; }
-.card:focus-visible .face { box-shadow: 0 0 0 2px #D7192A, 0 30px 60px rgba(0,0,0,.6); }
-.face {
-  position: absolute; inset: 0; border-radius: 4.5% / 7%; overflow: hidden;
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06);
-}
+.card:focus-visible .face { box-shadow: 0 0 0 2px var(--red), 0 30px 60px rgba(0,0,0,.6); }
+.face { position: absolute; inset: 0; border-radius: 4.5% / 7%; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.06); }
 .face img { width: 100%; height: 100%; display: block; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
 .face.back { transform: rotateY(180deg); }
-/* moving sheen that follows the card's angle */
-.glare {
-  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
-  background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%);
-  background-size: 250% 100%; background-position: var(--gx, 50%) 0;
+.glare { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%); background-size: 250% 100%; background-position: var(--gx, 50%) 0; }
+.shadow { width: 78%; height: 20px; margin: 26px auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); filter: blur(6px); transform: scaleX(var(--sx, 1)); transition: transform .2s; }
+
+/* info tab */
+.info { width: min(92vw, 520px); }
+.tab {
+  margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; cursor: pointer;
+  background: var(--panel); border: 1px solid var(--line); color: var(--text); font: 600 .95rem/1 var(--font);
+  transition: border-color .15s, background .15s;
 }
-.shadow {
-  width: 78%; height: 22px; margin: 34px auto 0; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); filter: blur(6px);
-  transform: scaleX(var(--sx, 1)); transition: transform .2s;
-}
+.tab:hover { border-color: var(--red); }
+.tab .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.tab .chev { display: inline-grid; width: 18px; height: 18px; color: var(--muted); transition: transform .25s; }
+.tab[aria-expanded="true"] { background: var(--red); border-color: var(--red); }
+.tab[aria-expanded="true"] .dot { background: var(--text); }
+.tab[aria-expanded="true"] .chev { transform: rotate(180deg); color: var(--text); }
+.panel-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2,.8,.2,1); }
+.panel-wrap.open { grid-template-rows: 1fr; }
+.panel-inner { overflow: hidden; }
+.panel { padding-top: 16px; display: grid; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .panel-wrap, .tab .chev { transition: none; } }
+
+/* language switch: always visible, pinned to the top corner */
+.lang-row { position: absolute; z-index: 5; top: calc(14px + env(safe-area-inset-top, 0px)); inset-inline-end: max(16px, env(safe-area-inset-right, 0px)); }
+.lang { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.lang button { font: 600 .74rem/1 var(--font); color: var(--muted); background: none; border: 0; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--red); color: var(--text); }
+
+/* rows (same as the /card page) */
+.list { display: grid; gap: 10px; }
+.row { display: flex; align-items: center; gap: 6px; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 13px; padding: 6px; }
+.main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px; color: var(--text); text-decoration: none; border-radius: 9px; }
+.main:hover { background: rgba(255,255,255,.04); }
+.ico { width: 36px; height: 36px; border-radius: 10px; flex: none; display: grid; place-items: center; background: rgba(215,25,42,.14); color: var(--red); }
+.ico svg { width: 19px; height: 19px; }
+.txt { min-width: 0; display: grid; gap: 2px; }
+.txt b { font: 600 .95rem/1.2 var(--font); }
+.txt small { color: var(--muted); font-size: .78rem; direction: ltr; text-align: start; unicode-bidi: plaintext; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool { width: 40px; height: 40px; flex: none; border-radius: 10px; display: grid; place-items: center; cursor: pointer; background: var(--coal); border: 1px solid var(--line); color: var(--muted); }
+.tool:hover { color: var(--text); border-color: var(--red); }
+.tool svg { width: 18px; height: 18px; }
+.tool.done { color: #3FCF8E; border-color: #3FCF8E; }
+.main:focus-visible, .tool:focus-visible, .tab:focus-visible, .lang button:focus-visible, summary:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.row.primary { background: var(--red); border-color: var(--red); }
+.row.primary .main { justify-content: center; font: 600 1rem/1.2 var(--font); }
+.row.primary .main:hover { background: rgba(0,0,0,.12); }
+.row.primary .main svg { width: 20px; height: 20px; }
+.row.primary .tool { background: rgba(0,0,0,.18); border-color: rgba(255,255,255,.25); color: var(--text); }
+details.mails { background: var(--panel); border: 1px solid var(--line); border-radius: 13px; }
+details.mails summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px; cursor: pointer; border-radius: 13px; }
+details.mails summary::-webkit-details-marker { display: none; }
+details.mails .chev { display: inline-grid; margin-inline-start: auto; width: 18px; height: 18px; color: var(--muted); transition: transform .2s; }
+details[open] .chev { transform: rotate(180deg); }
+.mail-list { display: grid; gap: 8px; padding: 0 8px 8px; }
+.mail-list .row { background: var(--coal); }
+.mail-list .main { padding: 6px 8px; }
+.tag { color: var(--red); font: 600 .74rem/1 var(--font); }
+
+.toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 20; background: var(--text); color: var(--coal); font: 600 .88rem/1 var(--font); padding: 12px 18px; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="card" id="card" role="button" tabindex="0" aria-label="Laith Swalqah business card — tap to flip">
-    <div class="face front"><img src="../card/front.jpg" alt="Front of Laith Swalqah's business card" draggable="false"><div class="glare"></div></div>
-    <div class="face back"><img src="../card/back.jpg" alt="Back of the card: phone, emails and social accounts" draggable="false"><div class="glare"></div></div>
+<div class="lang-row"><div class="lang" role="group" aria-label="Language">
+  <button id="lang-ar" type="button" aria-pressed="true">عربي</button>
+  <button id="lang-en" type="button" aria-pressed="false">English</button>
+</div></div>
+<div class="page">
+  <div class="stage">
+    <div class="card" id="card" role="button" tabindex="0" aria-label="Flip the card">
+      <div class="face front"><img src="../card/front.jpg" alt="Front of Laith Swalqah's business card" draggable="false"><div class="glare"></div></div>
+      <div class="face back"><img src="../card/back.jpg" alt="Back of the card: phone, emails and social accounts" draggable="false"><div class="glare"></div></div>
+    </div>
+    <div class="shadow" id="shadow"></div>
   </div>
-  <div class="shadow" id="shadow"></div>
+
+  <section class="info">
+    <button class="tab" id="tab" type="button" aria-expanded="false" aria-controls="panel">
+      <span class="dot"></span><span id="tab-label">تواصل معي</span><span class="chev"></span>
+    </button>
+    <div class="panel-wrap" id="panel-wrap">
+      <div class="panel-inner">
+        <div class="panel" id="panel" inert>
+          <div class="list" id="list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </div>
+<div class="toast" id="toast" hidden></div>
 
 <script>
+/* ---------- card motion ---------- */
 const card = document.getElementById("card"), shadow = document.getElementById("shadow");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let rotY = 0, rotX = 0, dragging = false, moved = false, startX = 0, startY = 0, startRot = 0, lastX = 0, lastT = 0, vel = 0;
-
-function render(animate) {
+function renderCard(animate) {
   card.style.transition = animate && !reduce ? "transform .75s cubic-bezier(.2,.8,.2,1)" : "none";
   card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
   const a = ((rotY % 360) + 360) % 360;
   card.style.setProperty("--gx", `${(a / 360) * 200 - 50}%`);
   shadow.style.setProperty("--sx", Math.max(0.35, Math.abs(Math.cos(rotY * Math.PI / 180))).toFixed(2));
 }
-const snap = (deg) => Math.round(deg / 180) * 180;
-function flip(dir = 1) { rotY = snap(rotY) + 180 * dir; rotX = 0; render(true); }
-
-card.addEventListener("pointerdown", (e) => {
-  dragging = true; moved = false; startX = lastX = e.clientX; startY = e.clientY; startRot = rotY; lastT = performance.now(); vel = 0;
-  card.setPointerCapture(e.pointerId); card.classList.add("grabbing");
-});
+const snap = (d) => Math.round(d / 180) * 180;
+function flip(dir = 1) { rotY = snap(rotY) + 180 * dir; rotX = 0; renderCard(true); }
+card.addEventListener("pointerdown", (e) => { dragging = true; moved = false; startX = lastX = e.clientX; startY = e.clientY; startRot = rotY; lastT = performance.now(); vel = 0; card.setPointerCapture(e.pointerId); card.classList.add("grabbing"); });
 card.addEventListener("pointermove", (e) => {
   if (dragging) {
     const dx = e.clientX - startX, dy = e.clientY - startY;
     if (Math.abs(dx) > 6 || Math.abs(dy) > 6) moved = true;
-    rotY = startRot + dx * 0.55;
-    rotX = Math.max(-14, Math.min(14, -dy * 0.12));
+    rotY = startRot + dx * 0.55; rotX = Math.max(-14, Math.min(14, -dy * 0.12));
     const now = performance.now(); vel = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
-    render(false);
+    renderCard(false);
   } else if (e.pointerType === "mouse" && !reduce) {
-    // gentle hover tilt around the current face
-    const r = card.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-    rotX = -py * 10;
-    card.style.transition = "transform .15s ease-out";
+    const r = card.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+    rotX = -py * 10; card.style.transition = "transform .15s ease-out";
     card.style.transform = `rotateX(${rotX}deg) rotateY(${snap(rotY) + px * 14}deg)`;
   }
 });
 function release() {
-  if (!dragging) return;
-  dragging = false; card.classList.remove("grabbing");
+  if (!dragging) return; dragging = false; card.classList.remove("grabbing");
   if (!moved) { flip(1); return; }
-  // a flick adds at most one extra turn, so a fast swipe never sends the card spinning wildly
-  rotY = snap(rotY + Math.max(-360, Math.min(360, vel * 160))); rotX = 0; render(true);
+  rotY = snap(rotY + Math.max(-360, Math.min(360, vel * 160))); rotX = 0; renderCard(true);
 }
 card.addEventListener("pointerup", release);
 card.addEventListener("pointercancel", release);
-card.addEventListener("pointerleave", (e) => { if (!dragging && e.pointerType === "mouse") { rotX = 0; render(true); } });
-card.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(1); }
-  if (e.key === "ArrowRight") flip(1);
-  if (e.key === "ArrowLeft") flip(-1);
+card.addEventListener("pointerleave", (e) => { if (!dragging && e.pointerType === "mouse") { rotX = 0; renderCard(true); } });
+card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(1); } if (e.key === "ArrowRight") flip(1); if (e.key === "ArrowLeft") flip(-1); });
+renderCard(false);
+if (!reduce) setTimeout(() => { rotY = 24; renderCard(true); setTimeout(() => { rotY = 0; renderCard(true); }, 650); }, 700);
+
+/* ---------- info tab ---------- */
+const PAGE = "https://laithswalqah.github.io/ls/";
+const I = {
+  save: '<path d="M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/>',
+  phone: '<path d="M5 3.5h3.6l1.9 4.8-2.4 1.5a11 11 0 0 0 6.1 6.1l1.5-2.4 4.8 1.9V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5a2 2 0 0 1 2-2z"/>',
+  wa: '<path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8.2 19.6z"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/>',
+  fb: '<path d="M15.5 4H14a3.5 3.5 0 0 0-3.5 3.5V21"/><path d="M7.5 11.5h7"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+  chev: '<path d="M6 9l6 6 6-6"/>'
+};
+const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const T = {
+  ar: { tab: "تواصل معي", flip: "اقلب البطاقة",
+        save: "حفظ جهة الاتصال", call: "اتصال", wa: "واتساب", emails: "الإيميل", emailsSub: "اضغط لعرض الإيميلات", personal: "شخصي", work: "العمل", ig: "إنستغرام", fb: "فيسبوك",
+        copy: "نسخ", share: "مشاركة", copied: "تم النسخ ✓", copyFail: "ما قدرت أنسخ، انسخه يدوياً", noShare: "المشاركة مش متاحة هون، فنسخته لك ✓",
+        shareCard: "بطاقة ليث السوالقه – مراسل وصحفي في قناة المملكة" },
+  en: { tab: "Contact me", flip: "Flip the card",
+        save: "Save contact", call: "Call", wa: "WhatsApp", emails: "Email", emailsSub: "Tap to show email addresses", personal: "Personal", work: "Work", ig: "Instagram", fb: "Facebook",
+        copy: "Copy", share: "Share", copied: "Copied ✓", copyFail: "Couldn't copy — please copy it manually", noShare: "Sharing isn't available here, so it was copied ✓",
+        shareCard: "Laith Swalqah – Reporter & Journalist, Al Mamlaka TV" }
+};
+const ROWS = [
+  { id: "save", icon: "save", href: "../card/contact.vcf", download: "Laith-Swalqah.vcf", primary: true, copy: PAGE, share: { url: PAGE, textKey: "shareCard" } },
+  { id: "call", icon: "phone", href: "tel:+962797732342", sub: "+962 79 773 2342", copy: "+962797732342", share: { text: "+962 79 773 2342" } },
+  { id: "wa", icon: "wa", href: "https://wa.me/962797732342", ext: true, sub: "wa.me/962797732342", copy: "https://wa.me/962797732342", share: { url: "https://wa.me/962797732342" } },
+  { id: "emails", mails: [ { tag: "personal", addr: "swalqahlaith@gmail.com" }, { tag: "work", addr: "lsawalqa@almamlakatv.com" } ] },
+  { id: "ig", icon: "ig", href: "https://www.instagram.com/laithswalqah/", ext: true, sub: "@laithswalqah", copy: "https://www.instagram.com/laithswalqah/", share: { url: "https://www.instagram.com/laithswalqah/" } },
+  { id: "fb", icon: "fb", href: "https://www.facebook.com/Laithswalqah", ext: true, sub: "facebook.com/Laithswalqah", copy: "https://www.facebook.com/Laithswalqah", share: { url: "https://www.facebook.com/Laithswalqah" } }
+];
+
+let lang = "ar";
+const q = new URLSearchParams(location.search).get("lang");
+if (q === "en" || q === "ar") lang = q;
+else { try { const s = localStorage.getItem("card-lang"); if (s === "en" || s === "ar") lang = s; } catch (e) {} }
+let mailsOpen = false;
+
+const tools = (k) => `<button class="tool" type="button" data-copy="${k}" aria-label="${T[lang].copy}" title="${T[lang].copy}">${svg("copy")}</button><button class="tool" type="button" data-share="${k}" aria-label="${T[lang].share}" title="${T[lang].share}">${svg("share")}</button>`;
+function renderRows() {
+  const t = T[lang];
+  document.getElementById("list").innerHTML = ROWS.map((r, i) => {
+    if (r.mails) {
+      const inner = r.mails.map((m, j) => `<div class="row"><a class="main" href="mailto:${m.addr}"><span class="txt"><span class="tag">${t[m.tag]}</span><small>${m.addr}</small></span></a>${tools(i + "." + j)}</div>`).join("");
+      return `<details class="mails" id="mails"${mailsOpen ? " open" : ""}><summary><span class="ico">${svg("mail")}</span><span class="txt"><b>${t.emails}</b><small style="direction:inherit">${t.emailsSub}</small></span><span class="chev">${svg("chev")}</span></summary><div class="mail-list">${inner}</div></details>`;
+    }
+    const attrs = `href="${r.href}"${r.ext ? ' target="_blank" rel="noopener"' : ""}${r.download ? ` download="${r.download}"` : ""}`;
+    const body = r.primary ? `${svg(r.icon)}<span>${t[r.id]}</span>` : `<span class="ico">${svg(r.icon)}</span><span class="txt"><b>${t[r.id]}</b><small>${r.sub}</small></span>`;
+    return `<div class="row${r.primary ? " primary" : ""}"><a class="main" ${attrs}>${body}</a>${tools(String(i))}</div>`;
+  }).join("");
+  document.getElementById("mails").addEventListener("toggle", (e) => { mailsOpen = e.target.open; });
+}
+function payload(key) { const [a, b] = key.split(".").map(Number); const r = ROWS[a]; return b !== undefined ? { copy: r.mails[b].addr, share: { text: r.mails[b].addr } } : r; }
+
+let toastTimer;
+function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 1900); }
+function flash(btn) { btn.classList.add("done"); const old = btn.innerHTML; btn.innerHTML = svg("check"); setTimeout(() => { btn.classList.remove("done"); btn.innerHTML = old; }, 1400); }
+async function copyText(text, btn, msg) {
+  try { await navigator.clipboard.writeText(text); flash(btn); toast(msg || T[lang].copied); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {} ta.remove();
+    if (ok) { flash(btn); toast(msg || T[lang].copied); } else toast(T[lang].copyFail);
+  }
+}
+async function shareIt(p, btn) {
+  const t = T[lang], data = { title: "Laith Swalqah" };
+  if (p.share.url) data.url = p.share.url;
+  if (p.share.text) data.text = p.share.text;
+  if (p.share.textKey) data.text = t[p.share.textKey];
+  if (navigator.share) { try { await navigator.share(data); } catch (e) {} } else copyText(p.copy, btn, t.noShare);
+}
+document.getElementById("list").addEventListener("click", (e) => {
+  const c = e.target.closest("[data-copy]"), s = e.target.closest("[data-share]");
+  if (c) copyText(payload(c.dataset.copy).copy, c);
+  if (s) shareIt(payload(s.dataset.share), s);
 });
 
-render(false);
-// a small "peek" on load so people see the card moves
-if (!reduce) setTimeout(() => { rotY = 24; render(true); setTimeout(() => { rotY = 0; render(true); }, 650); }, 700);
+const tab = document.getElementById("tab"), wrap = document.getElementById("panel-wrap"), panel = document.getElementById("panel");
+tab.querySelector(".chev").innerHTML = svg("chev");
+tab.addEventListener("click", () => {
+  const open = tab.getAttribute("aria-expanded") !== "true";
+  tab.setAttribute("aria-expanded", String(open));
+  wrap.classList.toggle("open", open);
+  document.body.classList.toggle("open", open);
+  panel.inert = !open;
+  if (open) setTimeout(() => tab.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }), 120);
+});
+
+function applyLang() {
+  const t = T[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("tab-label").textContent = t.tab;
+  card.setAttribute("aria-label", t.flip);
+  document.getElementById("lang-ar").setAttribute("aria-pressed", String(lang === "ar"));
+  document.getElementById("lang-en").setAttribute("aria-pressed", String(lang === "en"));
+  renderRows();
+}
+function setLang(l) { lang = l; try { localStorage.setItem("card-lang", l); } catch (e) {} applyLang(); }
+document.getElementById("lang-ar").addEventListener("click", () => setLang("ar"));
+document.getElementById("lang-en").addEventListener("click", () => setLang("en"));
+applyLang();
 </script>
 </body>
 </html>
